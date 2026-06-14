@@ -1,0 +1,452 @@
+:root {
+  --bg-color: #fce4ec;
+  --card-bg: #ffffff;
+  --primary-pink: #ff4081;
+  --hover-pink: #f50057;
+  --text-dark: #2c3e50;
+  --text-muted: #7f8c8d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Floating Hearts Background Effect */
+body::before,
+body::after {
+  content: "💖";
+  position: fixed;
+  font-size: 30px;
+  animation: floatHeart 8s linear infinite;
+  opacity: .3;
+  z-index: 1;
+}
+
+body::after {
+  left: 80%;
+  animation-delay: 3s;
+}
+
+@keyframes floatHeart {
+  from {
+    transform: translateY(100vh);
+  }
+  to {
+    transform: translateY(-100px);
+  }
+}
+
+/* MAIN PARENT CONTAINER (The Card) */
+.main-container {
+  background: var(--card-bg);
+  width: 100%;
+  max-width: 420px;
+  min-height: 550px;
+  border-radius: 24px;
+  padding: 35px 25px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  animation: pop .5s ease;
+  z-index: 2;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* STEPS CONTROLLER */
+.step {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.step.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* PROFILE & SPEECH BUBBLE */
+.profile-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 15px;
+}
+
+.profile-img {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ff4081;
+  box-shadow: 0 4px 10px rgba(255, 64, 129, 0.2);
+}
+
+.speech-bubble {
+  position: absolute;
+  top: -5px;
+  right: -110px;
+  background: white;
+  color: #ff4081;
+  padding: 10px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .15);
+  animation: bounceBubble 2s infinite;
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 18px;
+  border-width: 8px;
+  border-style: solid;
+  border-color: transparent white transparent transparent;
+}
+
+@keyframes bounceBubble {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.content-container {
+  width: 100%;
+  text-align: center;
+}
+
+/* TYPOGRAPHY */
+.header-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.question-text {
+  font-size: 28px;
+  color: #d81b60;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 25px;
+}
+
+.sub-text {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+
+.love-letter {
+  font-size: 15px;
+  color: #666;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+/* BUTTONS */
+.btn-group {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+  justify-content: center;
+  position: relative;
+  min-height: 60px;
+}
+
+.btn {
+  padding: 14px 28px;
+  border: none;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.yes-btn {
+  background-color: var(--primary-pink);
+  color: white;
+  box-shadow: 0 5px 15px rgba(255, 64, 129, 0.4);
+  padding: 15px 10px;
+  font-size: 20px;
+  margin: 10px;
+  animation: pulse 1.5s infinite;
+}
+
+.yes-btn:hover {
+  background-color: var(--hover-pink);
+  transform: scale(1.05);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.no-btn {
+  background-color: #e0e0e0;
+  color: #616161;
+  position: absolute;
+}
+
+.action-btn {
+  background-color: var(--primary-pink);
+  color: white;
+  width: 80%;
+  border-radius: 50px;
+  box-shadow: 0 5px 15px rgba(255, 64, 129, 0.3);
+  margin: 10px;
+  padding: 18px 32px;
+}
+
+.back-btn {
+  width: 100%;
+  margin-top: 12px;
+  background: #e0e0e0;
+  color: #444;
+  border-radius: 50px;
+  text-align: center;
+}
+
+.back-btn:hover {
+  background: #d5d5d5;
+}
+
+/* FORMS */
+.form-group {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+input[type="date"],
+select {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #f0f0f0;
+  border-radius: 12px;
+  font-size: 14px;
+  color: var(--text-dark);
+  outline: none;
+  background-color: #fafafa;
+}
+
+/* FOOD & DRINKS GRID */
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.food-item {
+  background: #fafafa;
+  border: 2px solid #f0f0f0;
+  border-radius: 16px;
+  padding: 15px 5px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
+  transition: all 0.2s ease;
+}
+
+.food-item span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.food-item:hover {
+  transform: translateY(-2px);
+  border-color: #ff80ab;
+}
+
+.food-item.selected {
+  background: #fff0f6;
+  border-color: var(--primary-pink);
+  position: relative;
+}
+
+.food-item.selected::after {
+  content: "✓";
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  font-size: 10px;
+  background: var(--primary-pink);
+  color: white;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* SUMMARY BOX */
+.summary-box {
+  width: 100%;
+  background: #fff8fa;
+  border-left: 4px solid var(--primary-pink);
+  border-radius: 8px;
+  padding: 15px;
+  text-align: left;
+  margin-bottom: 25px;
+}
+
+.summary-item {
+  margin-bottom: 10px;
+}
+
+.summary-item:last-child {
+  margin-bottom: 0;
+}
+
+.summary-label {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.summary-item strong {
+  font-size: 14px;
+  color: var(--text-dark);
+}
+
+/* EXTRA ANIMATIONS & ENDING */
+.ending-message {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.ending-message h2 {
+  color: #ff4081;
+  margin-top: 8px;
+  font-size: 24px;
+}
+
+.kiss-container {
+  margin-top: 10px;
+  font-size: 32px;
+  animation: flyingKiss 2s ease-in-out infinite;
+}
+
+@keyframes flyingKiss {
+  0% {
+    transform: translateX(0) translateY(0) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(30px) translateY(-15px) scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(60px) translateY(-30px) scale(.8);
+    opacity: 0;
+  }
+}
+
+.footer-credit {
+  font-size: 11px;
+  color: #b0bec5;
+  margin-top: 20px;
+}
+/* Container setup */
+#hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none; /* Para hindi ma-block ang pag-click sa UI */
+    z-index: 9999; /* Siguraduhing nasa ibabaw ng lahat */
+    overflow: hidden;
+}
+
+/* Base style para sa bawat piraso ng puso */
+.heart-particle {
+    position: absolute;
+    font-size: 2rem;
+    user-select: none;
+    animation: heartBurst 1.2s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+/* Animation para sa pagsabog at pagbagsak ng bahagya */
+@keyframes heartBurst {
+    0% {
+        transform: translate(0, 0) scale(0) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        /* Gagamit ang JS ng CSS Variables (--tx, --ty) para sa random na direksyon */
+        transform: translate(var(--tx), var(--ty)) scale(var(--scale)) rotate(var(--rot));
+        opacity: 0;
+    }
+}
